@@ -34,21 +34,21 @@ CODE = {"i_tg": "TG", "i_gs": "GS", "i_gh": "GS-c", "ii_dj": "GL-d", "ii_eg": "G
 # literature: (l, k, spec, n) -> bibtex keys; each was read in the cited paper
 REFS = {(3, 1, "T0", 14): "webster2023transversal", (3, 2, "T0,T1", 14): "bravyi2012magic",   # (3,1): Webster et al. Example 4.1, Fig. 6
         (3, 2, "CS01", 12): "webster2023transversal,anqi2026qec",
-        (3, 3, "CCZ012", 8): "bombin2007exact,jones2013composite,eastin2013distilling",
-        (3, 3, "T0,T1,T2", 20): "nezami2022classification", (3, 4, "CS01,CS03,CS12", 18): "campbell2017unified",
+        (3, 3, "CCZ012", 8): "bombin2007exact,jones2013low,eastin2013distilling",
+        (3, 3, "T0,T1,T2", 20): "nezami2022classification", (3, 4, "CS01,CS03,CS12", 18): "syn",
         (3, 4, "T0,T1,T2,T3", 20): "bravyi2012magic", (3, 5, "T0,T1,T2,T3,T4", 26): "nezami2022classification",
         (3, 5, "CCZ014,CCZ023", 12): "campbell2017unified", (3, 6, "CCZ045,CCZ123", 14): "campbell2017unified",
         (2, 1, "S0", 6): "webster2023transversal",   # [[2^(l+1)-2,1,2]] at l=2: Webster et al. Example 4.1
-        (2, 2, "CZ01", 4): "PhysRevA.54.4741", (2, 2, "S0,S1", 6): "jones2013multilevel",
+        (2, 2, "CZ01", 4): "PhysRevA.54.4741,webster2023transversal", (2, 2, "S0,S1", 6): "jones2013multilevel",
         (2, 4, "CZ03,CZ12", 6): "PhysRevA.54.4741", (2, 6, "CZ05,CZ14,CZ23", 8): "PhysRevA.54.4741",   # Iceberg [[k+2,k,2]]
-        (3, 4, "CS03,CS12", 18): "anqi2026qec", (3, 6, "CS05,CS14,CS23", 24): "anqi2026qec",            # (2m+2)CS -> mCS, m=2,3
+        (3, 4, "CS03,CS12", 18): "campbell2017unified,anqi2026qec", (3, 6, "CS05,CS14,CS23", 24): "anqi2026qec",            # (2m+2)CS -> mCS, m=2,3
         (4, 4, "CCCZ0123", 16): "11096910,webster2022xp",
         (4, 1, "sT0", 30): "webster2023transversal",          # Example 4.1 at level t = 4 (outputs/checks/webster_family_check.json)
         (4, 2, "sT0,sT1", 30): "hu2025climbing",  # [[2^(l+2)-2,2,2]] punctured RM family, [[30,2,2]] named in Hu-Liang-Calderbank Sec. V
         # l=3 factories with every coefficient doubled (each T rotation from two sqrt(T)); outputs/checks/doubled_l3_at_l4.json
         (4, 1, "sT0,sT0", 28): "x2:webster2023transversal", (4, 2, "CT01,CT01", 24): "x2:webster2023transversal,anqi2026qec",
         (4, 2, "sT0,sT0,sT1,sT1", 28): "x2:bravyi2012magic",
-        (4, 3, "CCS012,CCS012", 16): "x2:bombin2007exact,jones2013composite,eastin2013distilling"}
+        (4, 3, "CCS012,CCS012", 16): "x2:bombin2007exact,jones2013low,eastin2013distilling"}
 TYPES = [("CS",), ("CCZ",), ("CCZ", "CS"), ("CCZ", "T"), ("CS", "T"), ("CCZ", "CS", "T")]
 NAME = {2: {1: (r"\mathrm{S}",), 2: (r"\CZ",)}, 3: {1: (r"\mathrm{T}",), 2: (r"\CS",), 3: (r"\CCZ",)},
         4: {1: (r"\sqrt{\mathrm{T}}", r"\mathrm{T}"), 2: (r"\CT", r"\CS"), 3: (r"\mathrm{CCS}", r"\CCZ"),
@@ -246,7 +246,7 @@ def tables(rows):
               r"number of $Z(\pi/2^l)$ rotations that prepare it (Proposition~\ref{prop:bound}; ``--'': not computed); stage: the "
               r"first stage reaching this $n$ (App.~\ref{app:cascade}): TG two-group, GS group-symmetric, GS-c with a group on "
               r"the checks, GL-d gluing on disjoint blocks, GL-e gluing on entangled support, SAT-r restricted SAT, SAT-f free "
-              r"SAT; ref.: an earlier paper that gives this factory, or, where none does, ``syn'' if a synthillation construction~\cite{campbell2017unified} has the same $n$ and ``new'' if none does (at $l=2$, where every output is a stabilizer state, ``--''). $^\circ$: free SAT over all coefficients is unsatisfiable below this $n$ on $N$ qubits, so $n$ is smallest on $N$ or fewer qubits. Bold: on the bound $n=\tau+1$, so smallest at any $N$. Every class is in the "
+              r"SAT; ref.: an earlier paper that gives this factory or its code, or, where none does, ``syn'' if a synthillation construction~\cite{campbell2017unified} has the same $n$ and ``new'' if none does (at $l=2$, where every output is a stabilizer state, ``--''). $^\circ$: free SAT over all coefficients is unsatisfiable below this $n$ on $N$ qubits, so $n$ is smallest on $N$ or fewer qubits. Bold: on the bound $n=\tau+1$, so smallest at any $N$. Every class is in the "
               r"repository~\cite{singh_shraggymsd_simulations_2026}.",
            3: r"As Table~\ref{tab:smallest-l2}, at $l=3$ (generators $\mathrm{T}$, $\CS$, $\CCZ$): every class with $k\le4$, and "
               r"at $k=5,6$ the classes on the bound and, for each combination of gate types in the listed representative, the smallest $n$ and the largest saving over "

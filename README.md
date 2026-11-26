@@ -26,7 +26,7 @@ are third-level targets, flagged `third_level_target` in `outputs/staged_best.js
 <p align="center"><img src="figures/literature_recovered.png" width="840" alt="Fig. 4"></p>
 
 **Fig. 4 (End Matter).** Every factory found at `l=2,3,4`, with the literature factories among them by family (Reed--Muller,
-hypercube, Bravyi--Haah, H codes, Iceberg, `CS` layers of the AG codes of Gong et al., `CCZ` layers of synthillation,
+hypercube, Bravyi--Haah, H codes, Iceberg, `CS` layers of the Reed--Solomon codes of Gong et al., `CCZ` layers of synthillation,
 Nezami--Haah: 19 of its 68 sizes, every size at which a stage met a `T^k` factory where the classes are listed). Shaded: the cells with a class list (every stage); the rest is the same search with lighter choices (below). Rings: on the bound, including the `CCZ` layers at `k=7,8`. Linear in `n` to
 50, past every literature factory; logarithmic beyond, to `N = 18` qubits (`n` up to `2^18 - 2 = 262,142`, the range of the search rather than useful factories). Script: `searches/plot_literature.py`.
 
