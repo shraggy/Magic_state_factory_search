@@ -111,7 +111,7 @@
 "l=2, every class"
 ],
 "stage_code": "TG",
-"ref": "PhysRevA.54.4741",
+"ref": "PhysRevA.54.4741,webster2023transversal",
 "proved": true
 },
 {
@@ -1139,7 +1139,7 @@
 "on the bound n = tau+1"
 ],
 "stage_code": "TG",
-"ref": "bombin2007exact,jones2013composite,eastin2013distilling",
+"ref": "bombin2007exact,jones2013low,eastin2013distilling",
 "proved": true
 },
 {
@@ -2308,7 +2308,7 @@
 "k<=4"
 ],
 "stage_code": "GS",
-"ref": "anqi2026qec",
+"ref": "campbell2017unified,anqi2026qec",
 "proved": true
 },
 {
@@ -2468,7 +2468,7 @@
 "k<=4"
 ],
 "stage_code": "TG",
-"ref": "campbell2017unified",
+"ref": "syn",
 "proved": true
 },
 {

@@ -268,7 +268,7 @@ def tables(rows):
         b = [rf"\begin{{{env}}}[H]", rf"\renewcommand{{\thetable}}{{\tabVInum({'abc'[L - 2]}){' (cont.)' if contd else ''}}}"]
         if L > 2 or contd: b.append(r"\addtocounter{table}{-1}")
         ctext = (r"Table~\ref{tab:smallest-l%d}, continued." % L) if contd else cap[L]
-        b += [r"\centering", r"\caption{\shnew{" + ctext + "}}"]
+        b += [r"\centering", r"\caption{" + ctext + "}"]
         if not contd: b.append(rf"\label{{tab:smallest-l{L}}}")
         b += [r"\scriptsize\setlength{\tabcolsep}{2.4pt}", rf"\begin{{tabular}}{{{spec}}}", r"\toprule",
               " & ".join(head) + r" \\", r"\midrule"]
