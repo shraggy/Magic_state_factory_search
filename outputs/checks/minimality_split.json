@@ -1,0 +1,314 @@
+{
+ "classes": 766,
+ "proved_on_own_N": 37,
+ "by_strongest_proof": {
+  "coset_le6": 11,
+  "bound": 5,
+  "coset_n7": 21
+ },
+ "exact": 37,
+ "rows": [
+  {
+   "spec": "T0",
+   "k": 1,
+   "N": 4,
+   "n": 14,
+   "coset_min": 14,
+   "z3_unsat_to": 4,
+   "proof": "coset_le6"
+  },
+  {
+   "spec": "T0,T1",
+   "k": 2,
+   "N": 5,
+   "n": 14,
+   "coset_min": 14,
+   "z3_unsat_to": 5,
+   "proof": "coset_le6"
+  },
+  {
+   "spec": "CS01",
+   "k": 2,
+   "N": 4,
+   "n": 12,
+   "coset_min": 12,
+   "z3_unsat_to": 5,
+   "proof": "coset_le6"
+  },
+  {
+   "spec": "T2,CS01",
+   "k": 3,
+   "N": 6,
+   "n": 20,
+   "coset_min": 20,
+   "z3_unsat_to": 6,
+   "proof": "coset_le6"
+  },
+  {
+   "spec": "CS01,CS02",
+   "k": 3,
+   "N": 5,
+   "n": 12,
+   "coset_min": 12,
+   "z3_unsat_to": 6,
+   "proof": "coset_le6"
+  },
+  {
+   "spec": "T0,CS01,CS02",
+   "k": 3,
+   "N": 6,
+   "n": 18,
+   "coset_min": 18,
+   "z3_unsat_to": 6,
+   "proof": "coset_le6"
+  },
+  {
+   "spec": "T0,CCZ012",
+   "k": 3,
+   "N": 6,
+   "n": 18,
+   "coset_min": 18,
+   "z3_unsat_to": 6,
+   "proof": "coset_le6"
+  },
+  {
+   "spec": "T0,T1,T2",
+   "k": 3,
+   "N": 6,
+   "n": 20,
+   "coset_min": 20,
+   "z3_unsat_to": 6,
+   "proof": "coset_le6"
+  },
+  {
+   "spec": "T3,CCZ012",
+   "k": 4,
+   "N": 7,
+   "n": 20,
+   "z3_unsat_to": 6,
+   "proof": "coset_n7"
+  },
+  {
+   "spec": "CS03,CCZ012",
+   "k": 4,
+   "N": 6,
+   "n": 16,
+   "coset_min": 16,
+   "z3_unsat_to": 6,
+   "proof": "coset_le6"
+  },
+  {
+   "spec": "T0,CS03,CCZ012",
+   "k": 4,
+   "N": 7,
+   "n": 18,
+   "z3_unsat_to": 6,
+   "proof": "coset_n7"
+  },
+  {
+   "spec": "T0,T1,T2,T3",
+   "k": 4,
+   "N": 7,
+   "n": 20,
+   "z3_unsat_to": 6,
+   "proof": "coset_n7"
+  },
+  {
+   "spec": "T0,T3,CCZ012",
+   "k": 4,
+   "N": 7,
+   "n": 20,
+   "z3_unsat_to": 6,
+   "proof": "coset_n7"
+  },
+  {
+   "spec": "CS03,CS12",
+   "k": 4,
+   "N": 6,
+   "n": 18,
+   "coset_min": 18,
+   "z3_unsat_to": 6,
+   "proof": "coset_le6"
+  },
+  {
+   "spec": "CS01,CS03,CS12",
+   "k": 4,
+   "N": 6,
+   "n": 18,
+   "coset_min": 18,
+   "z3_unsat_to": 6,
+   "proof": "coset_le6"
+  },
+  {
+   "spec": "T0,CS01,CS03,CS12",
+   "k": 4,
+   "N": 7,
+   "n": 22,
+   "z3_unsat_to": 6,
+   "proof": "coset_n7"
+  },
+  {
+   "spec": "T0,T1,CS01,CS03,CS12",
+   "k": 4,
+   "N": 7,
+   "n": 24,
+   "z3_unsat_to": 6,
+   "proof": "coset_n7"
+  },
+  {
+   "spec": "T1,CS03,CCZ012",
+   "k": 4,
+   "N": 7,
+   "n": 24,
+   "z3_unsat_to": 6,
+   "proof": "coset_n7"
+  },
+  {
+   "spec": "T2,T3,CS01",
+   "k": 4,
+   "N": 7,
+   "n": 22,
+   "z3_unsat_to": 6,
+   "proof": "coset_n7"
+  },
+  {
+   "spec": "T3,CS01,CS02",
+   "k": 4,
+   "N": 7,
+   "n": 22,
+   "z3_unsat_to": 6,
+   "proof": "coset_n7"
+  },
+  {
+   "spec": "T0,T3,CS01,CS02",
+   "k": 4,
+   "N": 7,
+   "n": 22,
+   "z3_unsat_to": 6,
+   "proof": "coset_n7"
+  },
+  {
+   "spec": "CS12,CCZ014,CCZ023",
+   "k": 5,
+   "N": 7,
+   "n": 20,
+   "z3_unsat_to": 6,
+   "proof": "coset_n7"
+  },
+  {
+   "spec": "CS02,CS04,CS12,CS13",
+   "k": 5,
+   "N": 7,
+   "n": 18,
+   "z3_unsat_to": 6,
+   "proof": "coset_n7"
+  },
+  {
+   "spec": "CS13,CS24,CCZ014,CCZ023",
+   "k": 5,
+   "N": 7,
+   "n": 22,
+   "z3_unsat_to": 6,
+   "proof": "coset_n7"
+  },
+  {
+   "spec": "CS03,CS04,CCZ012",
+   "k": 5,
+   "N": 7,
+   "n": 16,
+   "z3_unsat_to": 6,
+   "proof": "coset_n7"
+  },
+  {
+   "spec": "CS34,CCZ012",
+   "k": 5,
+   "N": 7,
+   "n": 18,
+   "z3_unsat_to": 6,
+   "proof": "coset_n7"
+  },
+  {
+   "spec": "CS03,CS34,CCZ012",
+   "k": 5,
+   "N": 7,
+   "n": 18,
+   "z3_unsat_to": 6,
+   "proof": "coset_n7"
+  },
+  {
+   "spec": "CS01,CS13,CS24,CCZ014,CCZ023",
+   "k": 5,
+   "N": 7,
+   "n": 24,
+   "z3_unsat_to": 6,
+   "proof": "coset_n7"
+  },
+  {
+   "spec": "CS02,CS12,CS13,CCZ014,CCZ023",
+   "k": 5,
+   "N": 7,
+   "n": 22,
+   "z3_unsat_to": 6,
+   "proof": "coset_n7"
+  },
+  {
+   "spec": "CS04,CS13,CCZ012",
+   "k": 5,
+   "N": 7,
+   "n": 22,
+   "z3_unsat_to": 6,
+   "proof": "coset_n7"
+  },
+  {
+   "spec": "CS03,CS04,CS12",
+   "k": 5,
+   "N": 7,
+   "n": 20,
+   "z3_unsat_to": 6,
+   "proof": "coset_n7"
+  },
+  {
+   "spec": "CS01,CS03,CS04,CS12",
+   "k": 5,
+   "N": 7,
+   "n": 20,
+   "z3_unsat_to": 6,
+   "proof": "coset_n7"
+  },
+  {
+   "spec": "CCZ015,CCZ024,CCZ123",
+   "k": 6,
+   "N": 7,
+   "n": 16,
+   "z3_unsat_to": 7,
+   "proof": "bound"
+  },
+  {
+   "spec": "CCZ024,CCZ025,CCZ035,CCZ125,CCZ134",
+   "k": 6,
+   "N": 7,
+   "n": 18,
+   "z3_unsat_to": 7,
+   "proof": "bound"
+  },
+  {
+   "spec": "CCZ045,CCZ123",
+   "k": 6,
+   "N": 7,
+   "n": 14,
+   "z3_unsat_to": 7,
+   "proof": "bound"
+  }
+ ],
+ "sources": [
+  "outputs/staged_best.json",
+  "outputs/staged_pc|staged_A free_coef records",
+  "outputs/checks/coset_n7/capped_n7.json",
+  "searches/coset_certify.py"
+ ],
+ "l2_l4_proved_on_own_N": {
+  "l2_bound": 2,
+  "l2_z3_only": 5,
+  "l4_z3_only": 22
+ }
+}

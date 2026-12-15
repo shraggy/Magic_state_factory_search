@@ -121,7 +121,8 @@ def main():
             {str(r["orbit"]) for r in SB["rows"] if r["l"] == 4 and r["k"] == k and r["third_level_target"]}
         reached = lambda p: P[p]["reached"] if not T3 else len(set(map(str, P[p]["best"])) - T3)
         after = {st: max([reached(p) for p in P if STAGE[p] == st], default=None) for st in ("i", "ii", "iii")}
-        cpu = {st: round(sum(P[p]["seconds"] or 0 for p in P if STAGE[p] == st) / 3600, 2) for st in ("i", "ii", "iii")}
+        cpu = {st: (round(sum(P[p]["seconds"] or 0 for p in P if STAGE[p] == st) / 3600, 2)    # None: stage not run
+                    if any(STAGE[p] == st for p in P) else None) for st in ("i", "ii", "iii")}
         T2.append(dict(l=L, k=k, classes=m["classes"] - len(T3), third_level_targets_left_out=len(T3), after=after, cpu_hours=cpu,
                        cpu_sum=any(P[p].get("seconds_are_cpu_sum") for p in P), source=m["source"]))
     json.dump(dict(rows=T2, source=f"outputs/{SB_NAME}"), open(P_TJSON, "w"), indent=1)

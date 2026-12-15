@@ -213,7 +213,7 @@ for yi, (lab, t, parts) in zip(y, rows):
 bx.set_yticks(y); bx.set_yticklabels([r[0] for r in rows], color=INK)
 bx.set_xlim(0, 121); bx.set_ylim(0.35, 5.85)
 bx.set_xticks([0, 50, 100]); bx.set_xticklabels([r"0", r"50", r"100"])
-bx.set_xlabel(r"share (\%), with the total", color=INK, labelpad=1)
+bx.set_xlabel(r"fraction of classes or targets (\%); total at right", color=INK, labelpad=1)
 bx.annotate("(b)", (0.005, 1.0), xycoords=("figure fraction", "axes fraction"), color=INK, va="top")
 # the key, inside (a) lower right: each entry the marker of (a) and the bar of (b); one column per kind of comparison
 from matplotlib.patches import Patch

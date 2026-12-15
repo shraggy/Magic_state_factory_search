@@ -163,32 +163,25 @@ def capped_exists(b, C0, ncoord, N_cap, perms=12, seed=1, log=None):
     if d == 0:
         w = bin(b).count("1")
         return w < N_cap, w
+    # Disjoint information sets: reduce with the coordinates not yet used first and keep the pivot set,
+    # mapped back from permuted positions to original coordinates, only if it avoids the earlier sets.
+    # (An earlier version used permuted positions as coordinates and kept one set that need not be
+    # systematic, so its decisions were not guaranteed complete.)
     rnd = random.Random(seed)
-    used = 0
-    sets = []
-    while True:
-        cols = list(range(ncoord))
-        rnd.shuffle(cols)
-        perm = {c: i for i, c in enumerate(cols)}
-        def remap(v):
-            out = 0
-            for c in range(ncoord):
-                if v >> c & 1:
-                    out |= 1 << perm[c]
-            return out
-        G = [remap(v) for v in C0]
-        R, piv = gf2_rref(G, ncoord)
-        if len(R) < d:
-            continue
-        info = set(piv)
-        if any(info & s for s in sets):
-            if len(sets) >= 1 and used > 200:
-                break
-            used += 1
-            continue
-        sets.append(info)
-        if len(sets) * d > ncoord or len(sets) >= perms:
+    used, sets = set(), []
+    while len(sets) < perms:
+        free = [c for c in range(ncoord) if c not in used]
+        if len(free) < d:
             break
+        rnd.shuffle(free)
+        cols = free + sorted(used)
+        perm = {c: i for i, c in enumerate(cols)}
+        G, piv = gf2_rref([sum(1 << perm[c] for c in range(ncoord) if v >> c & 1) for v in C0], ncoord)
+        info = {cols[p] for p in piv}
+        if len(G) < d or info & used:
+            break
+        sets.append(info)
+        used |= info
     m = len(sets)
     w_max = (N_cap - 1) // m
     best = None
@@ -209,6 +202,7 @@ def capped_exists(b, C0, ncoord, N_cap, perms=12, seed=1, log=None):
                     out |= 1 << perm[c]
             return out
         G, piv = gf2_rref([remap(v) for v in C0], ncoord)
+        assert sorted(piv) == list(range(d)), "information set is not systematic"
         bb = remap(b)
         for g, p in zip(G, piv):
             if bb >> p & 1:

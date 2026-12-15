@@ -1,0 +1,14 @@
+{
+ "classes": 766,
+ "counts_inputs_vs_qubits": {
+  "fewer|N_equal": 330,
+  "same|N_equal": 431,
+  "same|N_more": 5
+ },
+ "nN_ratio_on_fewer": {
+  "count": 330,
+  "median": 0.9333333333333333,
+  "min": 0.8571428571428571,
+  "max": 0.9411764705882353
+ }
+}

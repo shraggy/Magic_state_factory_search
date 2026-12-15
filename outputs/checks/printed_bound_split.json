@@ -1,0 +1,37 @@
+{
+ "classes": 766,
+ "factory_vs_printed_bound": {
+  "more": 191,
+  "same": 245,
+  "fewer": 330
+ },
+ "by_margin": {
+  "fewer_1": 147,
+  "fewer_2": 96,
+  "fewer_3": 59,
+  "fewer_4": 28,
+  "more_1": 191
+ },
+ "printed_below_valid_by_case": {
+  "case2": 318,
+  "case6": 79
+ },
+ "factory_more_than_printed_by_case": {
+  "case2": 139,
+  "case6": 52
+ },
+ "factory_vs_case2_only_printed": {
+  "more": 139,
+  "same": 297,
+  "fewer": 330
+ },
+ "benchmark_minus_printed_bound": {
+  "0": 369,
+  "1": 397
+ },
+ "sources": [
+  "outputs/synthillation_strongest_l3.json",
+  "outputs/staged_best.json",
+  "searches/synthillation_bound.py"
+ ]
+}

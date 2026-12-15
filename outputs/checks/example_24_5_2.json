@@ -1,0 +1,104 @@
+{
+ "spec": "T0,CS34,CCZ012",
+ "n": 24,
+ "all_coeff_one": true,
+ "N": 8,
+ "factory_condition_violations": 0,
+ "every_rotation_has_check_part": true,
+ "kappa": 36,
+ "undetected_pairs": 36,
+ "D": [
+  [
+   [
+    0,
+    5
+   ],
+   8
+  ],
+  [
+   [
+    0,
+    6
+   ],
+   8
+  ],
+  [
+   [
+    0,
+    7
+   ],
+   8
+  ],
+  [
+   [
+    1,
+    5
+   ],
+   8
+  ],
+  [
+   [
+    1,
+    6
+   ],
+   8
+  ],
+  [
+   [
+    1,
+    7
+   ],
+   8
+  ],
+  [
+   [
+    2,
+    5
+   ],
+   8
+  ],
+  [
+   [
+    2,
+    6
+   ],
+   8
+  ],
+  [
+   [
+    2,
+    7
+   ],
+   8
+  ],
+  [
+   [
+    5,
+    6
+   ],
+   8
+  ],
+  [
+   [
+    5,
+    7
+   ],
+   8
+  ],
+  [
+   [
+    6,
+    7
+   ],
+   8
+  ]
+ ],
+ "structure": {
+  "q123_with_one_or_two_checks": 6,
+  "proper_subsets_of_q123_with_all_checks": 6,
+  "q45_q4_q5_with_two_checks": 9,
+  "checks_alone": 3
+ },
+ "catalogue_kappa": 36,
+ "syn_n": 26
+}

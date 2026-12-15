@@ -1,0 +1,19 @@
+target=CCZ012,CS34 k=5 n=7 started Mon Dec 14 23:56:41 EST 2026
+coset dimension at n=7, k=5: 38
+   4096/65536 outer steps, best so far 18, 167s
+   8192/65536 outer steps, best so far 18, 338s
+   12288/65536 outer steps, best so far 18, 506s
+   16384/65536 outer steps, best so far 18, 675s
+   20480/65536 outer steps, best so far 18, 843s
+   24576/65536 outer steps, best so far 18, 1013s
+   28672/65536 outer steps, best so far 18, 1180s
+   32768/65536 outer steps, best so far 18, 1347s
+   36864/65536 outer steps, best so far 18, 1513s
+   40960/65536 outer steps, best so far 18, 1673s
+   45056/65536 outer steps, best so far 18, 1833s
+   49152/65536 outer steps, best so far 18, 1991s
+   53248/65536 outer steps, best so far 18, 2149s
+   57344/65536 outer steps, best so far 18, 2309s
+   61440/65536 outer steps, best so far 18, 2469s
+{'n': 7, 'k': 5, 'feasible': True, 'Nmin': 18, 'dim': 38, 'seconds': 2628.375063896179}
+exit=0 finished Tue Dec 15 00:40:30 EST 2026

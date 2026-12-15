@@ -111,6 +111,9 @@ Commands for every regime are in the root README ("One search, three regimes").
 | `class_invariants_l3.py` | gate types and products counted on the class, not the label | `outputs/checks/class_invariants_l3.json` |
 | `k78_class_count.py` | exact number of `CCZ`-layer classes at `k<=8` (Burnside over `GL(k,2)`) and completeness of the `k=7,8` list | `outputs/checks/k78_class_count.json` |
 | `coset_certify.py` | exact smallest `n` on `N` qubits at `l=3` (minimum weight of a punctured Reed-Muller coset) | printed |
+| `coset_capped.py`, `bz_kernel.c` | exact n-capped decision on the same coset (two disjoint information sets, inner loop in C); the 21 classes with N=7 | `outputs/checks/coset_n7/capped_n7.json` |
+| `check_spacetime_proxy.py` | N and n*N of the factory found against synthillation (Pauli-based model) | `outputs/checks/spacetime_proxy.json` |
+| `check_example_24_5_2.py` | independent check of the [[24,5,2]]_8 example of Sec. V A | `outputs/checks/example_24_5_2.json` |
 | `tcount7.py` | exact T-count by capped coset decoding (`exists_below2`); designed for up to 8 qubits, but no `k=8` exact T-count has been obtained (used at `k=7`) | printed |
 | `isotropy_floor.py` | proved lower bound on the T-count of a CCZ layer (Mazumder, isotropy floor) | — |
 | `frontier_k7.py`, `k7_candidates.py` | CCZ-layer candidates at `k>=7`: heuristic upper bound and isotropy floor; their layers are among the targets of `k78_targets.py` | `outputs/k7_candidates/`, `k8_candidates/` |

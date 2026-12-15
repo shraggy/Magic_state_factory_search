@@ -283,7 +283,7 @@
    "cpu_hours": {
     "i": 0.0,
     "ii": 0.81,
-    "iii": 0.0
+    "iii": null
    },
    "cpu_sum": true,
    "source": "outputs/staged_A/l4_k4"

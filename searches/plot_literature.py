@@ -12,7 +12,8 @@ fewer inputs than synthillation are orange, the other main-sweep sizes, where th
   hypercube [[2^l,l,2]] (CCZ at l=3, CCCZ at l=4, CZ at l=2);
   Bravyi--Haah [[3k+8,k,2]], k even                      output T^{otimes k} (degree-1 terms only);
   H codes [[k+4,k,2]] (l=2), k even                      output S^{otimes k} (degree-1 terms only);
-  Iceberg [[k+2,k,2]] (l=2), k even                      output CZ on k/2 disjoint pairs;
+  Iceberg [[k+2,k,2]] (l=2), k even                      output CZ on k/2 disjoint pairs, literally (gluing) or up to
+                                                         CNOT and Z (two-group: CZ on the complete graph, full rank);
   CS layers [[6m+6,2m,2]] ((2m+2)CS->mCS of Ref. [45] with T inputs)  output CS on m disjoint pairs;
   CCZ layers [[6m+2,3m,2]] (synthillation's case 11 family)            output CCZ on m disjoint triples;
   Nezami--Haah T-only entries (n, k) = (20,3), (26,5)    output T^{otimes k}.
@@ -44,7 +45,7 @@ INK, MUTED, GRAY, ORANGE, BAND = "#0b0b0b", "#52514e", "#b9b8b3", "#eb6834", "#e
 FAM = {  # family -> (color, marker); slots of the repo palette, one marker each
     "Reed--Muller": ("#2a78d6", "o"), "Hypercube": ("#7a4fc9", "s"), "Bravyi--Haah": ("#1baf7a", "^"),
     r"H codes": ("#c2185b", "v"), r"Iceberg": ("#8d6e00", "D"), r"$\mathrm{CS}$ layers (Reed--Solomon)": ("#0097a7", "P"),
-    r"$\mathrm{CCZ}$ layers": ("#37474f", "X"), "Nezami--Haah": ("#e0a800", "*")}
+    r"$\mathrm{CCZ}$ layers": ("#37474f", "X"), "Nezami--Haah": ("#e0a800", "p")}   # pentagon: stars mean "fewer than synthillation"
 SYN = "#2e7d32"                                        # l=3 main-sweep sizes where the factory ties synthillation
 
 
@@ -56,6 +57,35 @@ def output_degrees(row):
     g = regenerate_circuit(l=l, k=k, N=int(row["N"]), params=row["params"])
     P = phase_polynomial([S for S, _ in g], [c for _, c in g], set(range(k)), l)
     return {len(T) for T, a in P.items() if a}
+
+
+def cz_pairs_up_to_cnot(row):
+    """l=2 two-group row whose output is, up to CNOT and Z, CZ on k/2 disjoint pairs: every genuine term is a CZ
+    (coefficient 2 mod 4 on a pair; single-qubit coefficients even, i.e. Z) and the alternating form of the pairs has
+    full F2-rank k. Such a quadratic form over F2 is GL(k,2)-equivalent, up to linear (Z) terms, to x1x2+x3x4+...
+    (Dickson); the two-group outputs at k=2..12 are CZ on the complete graph."""
+    if int(row["l"]) != 2 or row["search_stage"] != "two-group" or "terms" not in row["reduced"]:
+        return False
+    from merge_large_unified import regenerate_circuit
+    from classify import phase_polynomial
+    k = int(row["k"])
+    g = regenerate_circuit(l=2, k=k, N=int(row["N"]), params=row["params"])
+    P = phase_polynomial([S for S, _ in g], [c for _, c in g], set(range(k)), 2)
+    if any((len(T) == 1 and a % 2) or (len(T) == 2 and a % 4 != 2) or len(T) > 2 for T, a in P.items() if a):
+        return False
+    M = [[0] * k for _ in range(k)]
+    for T, a in P.items():
+        if a and len(T) == 2:
+            i, j = sorted(T); M[i][j] = M[j][i] = 1
+    rk = 0
+    for c in range(k):                                 # F2 rank
+        p = [i for i in range(rk, k) if M[i][c]]
+        if not p: continue
+        M[rk], M[p[0]] = M[p[0]], M[rk]
+        for i in range(k):
+            if i != rk and M[i][c]: M[i] = [x ^ y for x, y in zip(M[i], M[rk])]
+        rk += 1
+    return rk == k
 
 
 def layer(red, gate, k, size):
@@ -87,8 +117,8 @@ def literature(LU, SB):
     for k in range(2, 13, 2):
         put("Bravyi--Haah", (3, 3 * k + 8, k), find(3, 3 * k + 8, k, single))
         put(r"H codes", (2, k + 4, k), find(2, k + 4, k, single))
-    for k in range(2, 13, 2):
-        r = find(2, k + 2, k, lambda r: layer(r["reduced"], "CZ", k, 2))
+    for k in range(2, 13, 2):                          # CZ on k/2 disjoint pairs, literally or up to CNOT and Z
+        r = find(2, k + 2, k, lambda r: layer(r["reduced"], "CZ", k, 2) or cz_pairs_up_to_cnot(r))
         if r: out[(2, k + 2, k)].append(r"Iceberg")
     for m in range(1, 7):
         r = find(3, 6 * m + 6, 2 * m, lambda r, m=m: layer(r["reduced"], "CS", 2 * m, 2))
@@ -120,7 +150,13 @@ def proved_on_N(SB):
     for f in glob.glob(os.path.join(O, "staged_small", "l*_k*", "iii_f.json")) + glob.glob(os.path.join(O, "staged_l4fix", "l*_k*", "iii_f.json")):
         d = json.load(open(f))
         for o, v in (d.get("steps") or {}).items(): note((d["L"], d["k"], o), v if isinstance(v, list) else v.get("steps"))
-    return {(b["l"], b["n"], b["k"]) for key, b in best.items() if mx.get(key, 0) >= b["N"]}
+    out = {(b["l"], b["n"], b["k"]) for key, b in best.items() if mx.get(key, 0) >= b["N"]}
+    # exact n-capped coset decision on N = 7 (searches/coset_capped.py): no factory with fewer inputs on 7 qubits
+    cos = os.path.join(O, "checks", "coset_n7", "capped_n7.json")
+    for r in json.load(open(cos))["rows"]:
+        if r["exists"] is False and r["n"] == 7:
+            out.add((3, r["N_cap"], r["k"]))
+    return out
 
 def main():
     SB = [r for r in json.load(open(os.path.join(O, SB_FILE)))["rows"] if WITH_T3 or not r.get("third_level_target")]
@@ -137,6 +173,8 @@ def main():
     fewer = {(r["l"], r["n"], r["k"]) for r in SB if r["l"] == 3 and r["n"] < r["syn_n"]}
     tie = {(r["l"], r["n"], r["k"]) for r in SB if r["l"] == 3 and r["n"] == r["syn_n"]} - fewer
     bound = {(r["l"], r["n"], r["k"]) for r in SB if r["tau"] is not None and r["n"] == r["tau"] + 1}
+    TSV = json.load(open(os.path.join(O, "checks", "table_sv.json")))["rows"]   # tau computed by table_sv.py where SB has none (l=2, k=6)
+    bound |= {(r["l"], r["n"], r["k"]) for r in TSV if r.get("tau") is not None and r["n"] == r["tau"] + 1 and r.get("block") != "k78"}
     onN = proved_on_N(SB) - bound                              # smallest on its own N (free SAT over all coefficients UNSAT)
     for K in (7, 8):                                           # k = 7, 8 CCZ layers on the bound (T-count decided)
         for p in ("ii_eg", "iii_f"):
@@ -192,7 +230,7 @@ def main():
         b.text(0.5, 1.01, r"no literature" "\n" r"factory", transform=b.transAxes, ha="center", va="bottom",
                color=MUTED, fontsize=FS - 1)
         a.text(0.03, 0.97, rf"$l={L}$", transform=a.transAxes, ha="left", va="top", fontsize=FS + 1, zorder=10, bbox=dict(fc="white", ec="none", pad=0.5))
-        a.set_xlabel(r"$n$, input magic states", x=0.62)
+        a.set_xlabel(r"$n$, input states", x=0.62)
         a.set_ylim(0.4, kmax + 0.6); a.set_yticks(range(1, kmax + 1))
         if c: a.tick_params(axis="y", labelleft=False)
     axes[0][0].set_ylabel(r"$k$, output qubits")
@@ -201,7 +239,7 @@ def main():
     h += [Line2D([0], [0], marker="*", color="w", markerfacecolor=ORANGE, markersize=8, label="fewer inputs than synthillation"),
           Line2D([0], [0], marker="o", color="w", markerfacecolor=SYN, markersize=4.5, label="same inputs as synthillation"),
           Line2D([0], [0], marker="o", color="w", markerfacecolor="none", markeredgecolor=INK, markersize=7, label=r"on the bound $n=\tau+1$"),
-          Line2D([0], [0], marker="s", color="w", markerfacecolor="none", markeredgecolor=INK, markersize=5.5, label=r"smallest on its $N$ (proved by free SAT)"),
+          Line2D([0], [0], marker="s", color="w", markerfacecolor="none", markeredgecolor=INK, markersize=5.5, label=r"smallest on its $N$ (solver proof or coset decision)"),
           Line2D([0], [0], marker="o", color="w", markerfacecolor=GRAY, markersize=4.5, label="other factories found"),
           matplotlib.patches.Rectangle((0, 0), 1, 1, fc=BAND, label="classes listed")]
     fig.legend(handles=h, loc="lower center", bbox_to_anchor=(0.5, 0.0), ncol=4, frameon=False, handletextpad=0.2, columnspacing=0.6, handlelength=1.2)

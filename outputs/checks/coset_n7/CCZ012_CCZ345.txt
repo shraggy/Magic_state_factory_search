@@ -1,0 +1,4 @@
+target=CCZ012,CCZ345 k=6 n=7 started Mon Dec 14 23:56:41 EST 2026
+coset dimension at n=7, k=6: 22
+{'n': 7, 'k': 6, 'feasible': True, 'Nmin': 14, 'dim': 22, 'seconds': 0.09140515327453613}
+exit=0 finished Mon Dec 14 23:56:42 EST 2026

@@ -13,12 +13,12 @@
 "literature": {
 "Reed--Muller": 6,
 "Hypercube": 3,
-"Iceberg": 3,
+"Iceberg": 6,
 "Nezami--Haah": 19,
 "$\\mathrm{CCZ}$ layers": 3,
 "Bravyi--Haah": 6,
 "H codes": 6,
-"$\\mathrm{CS}$ layers (AG codes)": 3
+"$\\mathrm{CS}$ layers (Reed--Solomon)": 3
 },
 "lit_nmax": 44,
 "l3_sizes": {
@@ -35,6 +35,11 @@
 2,
 6,
 4
+],
+[
+2,
+8,
+6
 ],
 [
 3,
@@ -156,6 +161,14 @@
 },
 {
 "l": 2,
+"n": 10,
+"k": 8,
+"families": [
+"Iceberg"
+]
+},
+{
+"l": 2,
 "n": 12,
 "k": 8,
 "families": [
@@ -164,10 +177,26 @@
 },
 {
 "l": 2,
+"n": 12,
+"k": 10,
+"families": [
+"Iceberg"
+]
+},
+{
+"l": 2,
 "n": 14,
 "k": 10,
 "families": [
 "H codes"
+]
+},
+{
+"l": 2,
+"n": 14,
+"k": 12,
+"families": [
+"Iceberg"
 ]
 },
 {
@@ -192,7 +221,7 @@
 "n": 12,
 "k": 2,
 "families": [
-"$\\mathrm{CS}$ layers (AG codes)"
+"$\\mathrm{CS}$ layers (Reed--Solomon)"
 ]
 },
 {
@@ -235,7 +264,7 @@
 "n": 18,
 "k": 4,
 "families": [
-"$\\mathrm{CS}$ layers (AG codes)"
+"$\\mathrm{CS}$ layers (Reed--Solomon)"
 ]
 },
 {
@@ -276,7 +305,7 @@
 "n": 24,
 "k": 6,
 "families": [
-"$\\mathrm{CS}$ layers (AG codes)"
+"$\\mathrm{CS}$ layers (Reed--Solomon)"
 ]
 },
 {
